@@ -52,8 +52,11 @@ const Login = () => {
 
   return (
     <>
-      <main className="p-5 bg-gray-100 h-screen">
-        <form className="w-[400px] mx-auto p-6 my-16" noValidate>
+      <main className="p-4 sm:p-5 bg-gray-100 min-h-screen">
+        <form
+          className="w-full max-w-[400px] mx-auto p-4 sm:p-6 my-8 sm:my-16"
+          noValidate
+        >
           <h2 className="text-2xl font-semibold text-center mb-5 ">
             Login to your account
           </h2>

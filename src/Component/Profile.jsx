@@ -32,11 +32,10 @@ const Profile = () => {
         <div key={res.id}></div>
       ))}
 
-      <main className="p-5">
-        <div className="container lg:w-2/3 xl:w-2/3 mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-5 items-start gap-6">
-            <div className="col-span-3 bg-white p-4 rounded-lg shadow">
-              {/* Profile Details */}
+      <main className="p-4 sm:p-5">
+        <div className="container w-full lg:w-2/3 xl:w-2/3 mx-auto">
+          <div className="grid grid-cols-1 items-start gap-6">
+            <div className="bg-white p-4 sm:p-5 rounded-lg shadow">
               <div className="mb-6">
                 <h2 className="text-xl mb-5">Your Profile</h2>
                 <div className="mb-4">
@@ -44,7 +43,7 @@ const Profile = () => {
                     value={userDetail?.username}
                     type="text"
                     name="name"
-                    className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                    className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                   />
                 </div>
                 <div className="mb-4">
@@ -53,7 +52,7 @@ const Profile = () => {
                     type="email"
                     name="email"
                     value={userDetail?.email}
-                    className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                    className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                   />
                 </div>
                 <div className="mb-4">
@@ -61,40 +60,37 @@ const Profile = () => {
                     value={userDetail?.phone}
                     type="text"
                     name="phone"
-                    className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                    className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                   />
                 </div>
               </div>
-              {/*/ Profile Details */}
-              {/* Billing Address */}
               <div className="mb-6">
                 <h2 className="text-xl mb-5">Billing Address</h2>
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <div className="mb-4 flex-1">
                     <input
-                      value={userDetail?.address.zipcode}
-                      // placeholder="Address 1"
+                      value={userDetail?.address?.zipcode}
                       type="text"
                       name="billing_address_1"
-                      className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                      className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                     />
                   </div>
                   <div className="mb-4 flex-1">
                     <input
-                      value={userDetail?.address.street}
+                      value={userDetail?.address?.street}
                       type="text"
                       name="billing_address_2"
-                      className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                      className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                     />
                   </div>
                 </div>
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <div className="mb-4 flex-1">
                     <input
-                      value={userDetail?.address.city}
+                      value={userDetail?.address?.city}
                       type="text"
                       name="billing_city"
-                      className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                      className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                     />
                   </div>
                   <div className="mb-4 flex-1">
@@ -102,17 +98,15 @@ const Profile = () => {
                       placeholder="State"
                       type="text"
                       name="billing_state"
-                      className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                      className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                     />
                   </div>
                 </div>
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <div className="mb-4 flex-1">
                     <select
-                      placeholder="Country"
-                      type="text"
                       name="billing_country"
-                      className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                      className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                     >
                       <option value="">Country</option>
                       <option value="ge">Georgia</option>
@@ -124,17 +118,17 @@ const Profile = () => {
                   </div>
                   <div className="mb-4 flex-1">
                     <input
-                      value={userDetail?.address.zipcode}
+                      value={userDetail?.address?.zipcode}
                       type="text"
                       name="billing_zipcode"
-                      className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                      className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                     />
                   </div>
                 </div>
               </div>
 
               <div className="mb-6">
-                <div className="flex items-center justify-between mb-5">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
                   <h2 className="text-xl">Shipping Address</h2>
                   <div className="flex items-center">
                     <input
@@ -147,13 +141,13 @@ const Profile = () => {
                     </label>
                   </div>
                 </div>
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <div className="mb-4 flex-1">
                     <input
                       placeholder="Address 1"
                       type="text"
                       name="shipping_address_1"
-                      className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                      className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                     />
                   </div>
                   <div className="mb-4 flex-1">
@@ -161,17 +155,17 @@ const Profile = () => {
                       placeholder="Address 2"
                       type="text"
                       name="shipping_address_2"
-                      className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                      className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                     />
                   </div>
                 </div>
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <div className="mb-4 flex-1">
                     <input
-                      value={userDetail?.address.city}
+                      value={userDetail?.address?.city}
                       type="text"
                       name="shipping_city"
-                      className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                      className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                     />
                   </div>
                   <div className="mb-4 flex-1">
@@ -179,17 +173,15 @@ const Profile = () => {
                       placeholder="State"
                       type="text"
                       name="shipping_state"
-                      className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                      className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                     />
                   </div>
                 </div>
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <div className="mb-4 flex-1">
                     <select
-                      placeholder="Country"
-                      type="text"
                       name="shipping_country"
-                      className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                      className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                     >
                       <option value="">Country</option>
                       <option value="ge">Georgia</option>
@@ -201,16 +193,18 @@ const Profile = () => {
                   </div>
                   <div className="mb-4 flex-1">
                     <input
-                      value={userDetail?.address.zipcode}
+                      value={userDetail?.address?.zipcode}
                       type="text"
                       name="shipping_zipcode"
-                      className="border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full"
+                      className="border border-gray-300 focus:border-purple-500 focus:outline-none focus:ring-purple-500 rounded-md w-full p-2"
                     />
                   </div>
                 </div>
               </div>
-              {/*/ Shipping Address */}
-              <button className="btn-primary bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 w-full">
+              <button
+                type="button"
+                className="btn-primary bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 w-full"
+              >
                 Update
               </button>
             </div>

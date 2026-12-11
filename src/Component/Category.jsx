@@ -56,21 +56,21 @@ const Category = () => {
     <>
       {" "}
       <Header />{" "}
-      <div className="flex  justify-center  flex-col h-full">
-        <div className="flex gap-5 p-5 w-full  bg-blue-500 justify-center">
+      <div className="flex justify-center flex-col h-full">
+        <div className="flex gap-2 sm:gap-3 p-3 sm:p-5 w-full bg-blue-500 justify-start sm:justify-center overflow-x-auto flex-nowrap sm:flex-wrap">
           {categoryTitle?.map((obj) => (
             <div
+              key={obj}
               className={`${
                 activeTab === obj ? "bg-white" : "bg-blue-400 text-white"
-              }  px-5 py-3 w-1/4 rounded cursor-pointer 
-       `}
+              } px-3 sm:px-5 py-2 sm:py-3 shrink-0 sm:w-auto md:min-w-[10rem] rounded cursor-pointer text-sm sm:text-base whitespace-nowrap text-center`}
               onClick={() => handleOnActiveTab(obj)}
             >
               {obj}
             </div>
           ))}
         </div>
-        <div className="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 p-5">
+        <div className="grid gap-6 sm:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 p-4 sm:p-5">
           {matchCategoryList?.map((res) => (
             <div
               key={res.id}
@@ -88,11 +88,11 @@ const Category = () => {
                 <img
                   src={res.image}
                   alt=""
-                  className="rounded-lg hover:scale-105 hover:rotate-1 transition-transform h-52 m-auto py-8"
+                  className="rounded-lg hover:scale-105 hover:rotate-1 transition-transform h-44 sm:h-52 w-auto max-w-full m-auto py-6 sm:py-8 object-contain"
                 />
               </a>
               <div className="p-4">
-                <h3 className="text-lg min-h-20">
+                <h3 className="text-base sm:text-lg min-h-16 sm:min-h-20 break-words">
                   <a href="./../src/product.html">
                     {res.title || "no description"}
                   </a>

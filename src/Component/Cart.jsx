@@ -126,12 +126,13 @@ const Cart = () => {
     <>
       <Header />
 
-      <main className="p-5">
-        <div className="container lg:w-2/3 xl:w-2/3 mx-auto">
-          <div className="flex justify-between">
-            <h1 className="text-3xl font-bold mb-6">Your Cart Items</h1>
+      <main className="p-4 sm:p-5">
+        <div className="container w-full lg:w-2/3 xl:w-2/3 mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+            <h1 className="text-2xl sm:text-3xl font-bold">Your Cart Items</h1>
             <button
-              class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full"
+              type="button"
+              className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full w-full sm:w-auto"
               onClick={handleOnAddOrder}
             >
               Add to Your Order
@@ -139,49 +140,37 @@ const Cart = () => {
           </div>
 
           {cartsData?.map((item) => (
-            <div key={item.id} className="bg-white p-4 rounded-lg shadow">
-              {/* Product Items */}
+            <div key={item.id} className="bg-white p-3 sm:p-4 rounded-lg shadow mb-4">
               <div>
-                {/* Product Item */}
                 <div className="flex flex-col sm:flex-row items-center gap-4">
-                  <img src={item?.image} className="w-36" alt="" />
-                  <div className="flex flex-col justify-between">
-                    <div className="flex justify-between mb-3">
-                      {<h3>{item.description}</h3>}
-                      <span className="text-lg font-semibold">
-                        {" "}
-                        £{(item.price * (item.quantity || 1)).toFixed(2)}{" "}
+                  <img
+                    src={item?.image}
+                    className="w-28 sm:w-36 object-contain"
+                    alt=""
+                  />
+                  <div className="flex flex-col justify-between w-full min-w-0">
+                    <div className="flex flex-col sm:flex-row sm:justify-between gap-2 mb-3">
+                      <h3 className="break-words text-sm sm:text-base">
+                        {item.description}
+                      </h3>
+                      <span className="text-lg font-semibold shrink-0">
+                        £{(item.price * (item.quantity || 1)).toFixed(2)}
                       </span>
                     </div>
                     <div className="flex justify-between items-center">
                       <div className="flex items-center">
-                        Qty:{item.quantity ? item.quantity : 1}
-                        {/* <select
-                          name=""
-                          id=""
-                          className="ml-3 py-1 border-gray-200 focus:border-purple-600 focus:ring-purple-600"
-                        >
-                          <option value={1}>1</option>
-                          <option value={2}>2</option>
-                          <option value={3}>3</option>
-                          <option value={4}>4</option>
-                          <option value={5}>5</option>
-                          <option value={6}>6</option>
-                          <option value={7}>7</option>
-                        </select> */}
+                        Qty: {item.quantity ? item.quantity : 1}
                       </div>
-                      <a
-                        href="#"
+                      <button
+                        type="button"
                         className="text-purple-600 hover:text-purple-500"
                         onClick={() => removeFromCart(item?.id)}
                       >
                         Remove
-                      </a>
+                      </button>
                     </div>
                   </div>
                 </div>
-                {/*/ Product Item */}
-                <hr className="my-5" />
               </div>
             </div>
           ))}

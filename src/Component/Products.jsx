@@ -113,30 +113,30 @@ const Products = () => {
   return (
     <>
       <Header />
-      <main className="p-5">
-        <div className="container mx-auto">
-          <div className="grid gap-6 grid-cols-5">
-            <div className="col-span-3">
-              <div className="aspect-square flex items-center">
+      <main className="p-4 sm:p-5">
+        <div className="container mx-auto max-w-6xl">
+          <div className="grid gap-6 grid-cols-1 lg:grid-cols-5">
+            <div className="lg:col-span-3">
+              <div className="flex items-center justify-center min-h-48 sm:min-h-64 bg-white rounded-lg p-4">
                 <img
                   src={productItem.image}
                   alt="product image"
-                  className="h-80 w-auto "
-                />{" "}
-                {/* product image fetched*/}
+                  className="max-h-64 sm:max-h-80 w-auto object-contain"
+                />
               </div>
             </div>
-            <div className="col-span-2">
-              <h1 className="text-2xl pb-5 font-semibold">
+            <div className="lg:col-span-2 min-w-0">
+              <h1 className="text-xl sm:text-2xl pb-5 font-semibold break-words">
                 {productItem.title}
               </h1>
 
-              <div className="flex items-center mb-6 justify-between">
-                <div className="flex items-center">
+              <div className="flex flex-col sm:flex-row sm:items-center mb-6 gap-3 sm:justify-between">
+                <div className="flex items-center flex-wrap gap-1">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <svg
+                      key={star}
                       xmlns="http://www.w3.org/2000/svg"
-                      className={`h-6 w-6 `}
+                      className="h-5 w-5 sm:h-6 sm:w-6"
                       style={{
                         color:
                           productItem.rating?.rate >= star
@@ -149,40 +149,36 @@ const Products = () => {
                       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                     </svg>
                   ))}
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-xl font-semibold">
+                  <div className="flex items-center gap-2 ml-1">
+                    <h3 className="text-lg sm:text-xl font-semibold">
                       {productItem.rating?.rate}
                     </h3>
-                    <span className="text-[1.1rem] text-gray-600">
+                    <span className="text-base text-gray-600">
                       ({productItem.rating?.count})
                     </span>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-semibold">
+                  <h3 className="text-lg sm:text-xl font-semibold">
                     {`Price: ${productItem.price * quantity}£`}
                   </h3>
                 </div>
               </div>
 
-              <a
-                href="#"
-                className="ml-3 font-normal text-purple-600 hover:text-purple-500"
-              ></a>
-
-              <div className="flex items-center justify-between mb-10 p-3 rounded-xl bg-gray-200">
+              <div className="flex items-center justify-between mb-8 sm:mb-10 p-3 rounded-xl bg-gray-200 gap-3">
                 <label
                   htmlFor="quantity"
-                  className="block font-bold mr-4 text-xl"
+                  className="block font-bold text-base sm:text-xl shrink-0"
                 >
                   Quantity
                 </label>
                 <input
                   type="number"
                   name="quantity"
+                  id="quantity"
                   value={quantity}
-                  className="w-32 h-10 focus:border-purple-500 focus:outline-none rounded text-lg bg-white px-5"
+                  className="w-24 sm:w-32 h-10 focus:border-purple-500 focus:outline-none rounded text-lg bg-white px-3 sm:px-5"
                   onChange={(e) => {
                     const value = Number(e.target.value);
                     if (value < 1) {
@@ -195,7 +191,7 @@ const Products = () => {
               </div>
               <div className="flex justify-center">
                 <button
-                  className="btn-primary py-4 text-lg flex justify-center min-w-0 w-48 rounded-xl mb-6 scale-125 bg-green-400"
+                  className="btn-primary py-3 sm:py-4 text-base sm:text-lg flex justify-center w-full sm:w-48 rounded-xl mb-6 bg-green-400 hover:bg-green-500"
                   id="addToCart"
                   onClick={addToCart}
                 >
@@ -217,9 +213,13 @@ const Products = () => {
                 </button>
               </div>
 
-              <div className="text-gray-500 mb-6 wysiwyg-content text-xl">
-                <p className="block font-bold mr-4 mb-5 ">Description : </p>
-                <p className="text-xl">{productItem.description}</p>
+              <div className="text-gray-500 mb-6">
+                <p className="block font-bold mb-3 sm:mb-5 text-base sm:text-xl">
+                  Description :
+                </p>
+                <p className="text-base sm:text-xl break-words">
+                  {productItem.description}
+                </p>
               </div>
             </div>
           </div>

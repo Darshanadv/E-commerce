@@ -49,11 +49,11 @@ const Landing = () => {
     <div>
       <Header />
 
-      <div className="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 p-5">
+      <div className="grid gap-6 sm:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 p-4 sm:p-5">
         {productData.map((res) => (
           <div
             key={res.id}
-            className="border border-1 border-gray-200 rounded-md hover:border-purple-600 transition-colors bg-white"
+            className="border border-gray-200 rounded-md hover:border-purple-600 transition-colors bg-white min-w-0"
           >
             <a
               href="./../src/product.html"
@@ -61,7 +61,6 @@ const Landing = () => {
               onClick={(e) => {
                 e.preventDefault();
                 navigate("/products");
-                // console.log(res.id);
                 setclickedItemId(res.id);
                 localStorage.setItem("Clicked Item", res.id);
               }}
@@ -69,20 +68,21 @@ const Landing = () => {
               <img
                 src={res.image}
                 alt=""
-                className="rounded-lg hover:scale-105 hover:rotate-1 transition-transform h-52 m-auto py-8"
+                className="rounded-lg hover:scale-105 hover:rotate-1 transition-transform h-44 sm:h-52 w-auto max-w-full m-auto py-6 sm:py-8 object-contain"
               />
             </a>
             <div className="p-4">
-              <h3 className="text-lg min-h-20">
+              <h3 className="text-base sm:text-lg min-h-16 sm:min-h-20 break-words">
                 <a href="./../src/product.html">
                   {res.title || "no description"}
                 </a>
               </h3>
               <h5 className="font-bold">£{res.price}</h5>
             </div>
-            <div className="flex justify-between py-3 px-4">
+            <div className="flex justify-between items-center gap-2 py-3 px-4">
               <button
-                className={`w-10 h-10 rounded-full border border-1  flex items-center justify-center ${
+                type="button"
+                className={`w-10 h-10 shrink-0 rounded-full border flex items-center justify-center ${
                   isInWatchlist(res.id)
                     ? "bg-purple-600 text-white"
                     : "border-purple-600 text-purple-600 hover:bg-purple-600 hover:text-white"
@@ -104,7 +104,11 @@ const Landing = () => {
                   />
                 </svg>
               </button>
-              <button className="btn-primary" onClick={addToCart}>
+              <button
+                type="button"
+                className="btn-primary bg-purple-600 hover:bg-purple-700 text-sm sm:text-base"
+                onClick={addToCart}
+              >
                 Add to cart
               </button>
             </div>

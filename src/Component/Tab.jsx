@@ -19,10 +19,10 @@ export function Tabs({ children }) {
   const [activeTab, setActiveTab] = useState(findActiveTab(children));
   return (
     <>
-      <div className="flex gap-2 justify-center bg-blue-500 p-2">
+      <div className="flex gap-2 justify-start sm:justify-center bg-blue-500 p-2 overflow-x-auto flex-nowrap">
         {children.map((item, i) => {
           return (
-            <>
+            <React.Fragment key={i}>
               {tabValidator(item) && (
                 <Tab
                   key={`tab-{i}`}
@@ -33,7 +33,7 @@ export function Tabs({ children }) {
                   {item.props.children}
                 </Tab>
               )}
-            </>
+            </React.Fragment>
           );
         })}
       </div>
@@ -80,7 +80,7 @@ export function Tab({ children, activeTab, currentTab, setActiveTab }) {
   return (
     <>
       <div
-        className={`px-5 py-3 rounded cursor-pointer
+        className={`px-3 sm:px-5 py-2 sm:py-3 rounded cursor-pointer shrink-0 whitespace-nowrap text-sm sm:text-base
       ${activeTab === currentTab ? "bg-white" : "bg-blue-400 text-white"}`}
         onClick={() => categoryItem()}
       >

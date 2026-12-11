@@ -37,22 +37,22 @@ const Orders = () => {
     <>
       <Header />
 
-      <main className="p-5">
-        <div className="container lg:w-2/3 xl:w-2/3 mx-auto">
-          <h1 className="text-3xl font-bold mb-6">My Orders</h1>
-          <div className="bg-white p-3 rounded-md shadow-md">
-            <table className="table table-auto w-full">
+      <main className="p-4 sm:p-5">
+        <div className="container w-full lg:w-2/3 xl:w-2/3 mx-auto">
+          <h1 className="text-2xl sm:text-3xl font-bold mb-6">My Orders</h1>
+          <div className="bg-white p-3 rounded-md shadow-md overflow-x-auto">
+            <table className="table-auto w-full min-w-[320px] text-sm sm:text-base">
               <thead className="border-b-2">
                 <tr className="text-left">
-                  <th>Id</th>
-                  <th>Order date</th>
-                  <th>Total price</th>
+                  <th className="py-2 pr-3">Id</th>
+                  <th className="py-2 pr-3">Order date</th>
+                  <th className="py-2">Total price</th>
                 </tr>
               </thead>
-              {myCurrentOrder?.map((item, index) => (
-                <tbody key={index}>
-                  <tr className="border-b">
-                    <td>
+              <tbody>
+                {myCurrentOrder?.map((item, index) => (
+                  <tr key={index} className="border-b">
+                    <td className="py-3 pr-3">
                       <a
                         href="/src/order-details.html"
                         className="text-purple-600 hover:text-purple-500"
@@ -60,13 +60,15 @@ const Orders = () => {
                         {index + 1}
                       </a>
                     </td>
-                    <td>{item?.todayData}</td>
-
-                    <td>£{item?.totalPrice?.toFixed(2)}</td>
-                    <td className="flex gap-3"></td>
+                    <td className="py-3 pr-3 whitespace-nowrap">
+                      {item?.todayData}
+                    </td>
+                    <td className="py-3">
+                      £{item?.totalPrice?.toFixed(2)}
+                    </td>
                   </tr>
-                </tbody>
-              ))}
+                ))}
+              </tbody>
             </table>
           </div>
         </div>

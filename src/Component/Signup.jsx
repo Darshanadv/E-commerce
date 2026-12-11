@@ -3,8 +3,8 @@ import React from 'react'
 const Signup = () => {
   return (
     <>
-    <main className="p-5">
-  <form action="" method="post" className="w-[400px] mx-auto p-6 my-16">
+    <main className="p-4 sm:p-5">
+  <form action="" method="post" className="w-full max-w-[400px] mx-auto p-4 sm:p-6 my-8 sm:my-16">
     <h2 className="text-2xl font-semibold text-center mb-4">
       Create an account
     </h2>
