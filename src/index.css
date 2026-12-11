@@ -5,11 +5,13 @@
 @layer base {
   html {
     overflow-x: hidden;
+    overscroll-behavior-y: none;
   }
 
   body {
     overflow-x: hidden;
     min-width: 0;
+    overscroll-behavior-y: none;
   }
 
   img {
