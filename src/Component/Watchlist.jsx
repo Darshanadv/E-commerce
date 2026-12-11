@@ -1,26 +1,26 @@
-import React from "react";
+import React, { useEffect, useMemo } from "react";
 import Header from "./Header";
 import useEcomStore from "../../store/useEcomStore";
-import { useEffect, useState } from "react";
 
 const Watchlist = () => {
-  const { loadWatchlist, watchlist, removeFromWatchlist } = useEcomStore();
+  const {
+    loadSession,
+    watchlist,
+    removeFromWatchlist,
+    currentUserData,
+  } = useEcomStore();
 
-  const loggedinEmail = localStorage.getItem("Email");
-
-  const [loggedinPersonDetail, setLoggedinPersonDetail] = useState([]);
+  const userId =
+    currentUserData?.email || localStorage.getItem("Email") || null;
 
   useEffect(() => {
-    loadWatchlist();
+    loadSession();
   }, []);
 
-  useEffect(() => {
-    const matchedUsers = watchlist.filter(
-      (item) => loggedinEmail === item.userId
-    );
-
-    setLoggedinPersonDetail(matchedUsers);
-  }, [watchlist, loggedinEmail]);
+  const items = useMemo(
+    () => watchlist.filter((item) => item.userId === userId),
+    [watchlist, userId]
+  );
 
   return (
     <>
@@ -30,16 +30,20 @@ const Watchlist = () => {
         <div className="container w-full lg:w-2/3 xl:w-2/3 mx-auto">
           <h1 className="text-2xl sm:text-3xl font-bold mb-6">Your Watchlist</h1>
           <div className="bg-white p-3 sm:p-4 rounded-lg shadow space-y-4">
-            {loggedinPersonDetail.map((item) => (
+            {items.length === 0 && (
+              <p className="text-gray-600">No items in your watchlist.</p>
+            )}
+
+            {items.map((item) => (
               <div
-                key={item.id}
+                key={`${item.userId}-${item.id}`}
                 className="flex flex-col sm:flex-row items-center gap-4 border-b border-gray-100 last:border-b-0 pb-4 last:pb-0"
               >
                 <div className="shrink-0">
                   <img
                     src={item.image}
                     className="w-28 h-28 sm:w-36 sm:h-36 object-contain p-3 sm:p-5"
-                    alt=""
+                    alt={item.title || ""}
                   />
                 </div>
                 <div className="w-full min-w-0">
@@ -56,7 +60,7 @@ const Watchlist = () => {
                       <button
                         type="button"
                         className="text-purple-600 hover:text-purple-500"
-                        onClick={() => removeFromWatchlist(item.id)}
+                        onClick={() => removeFromWatchlist(item.id, userId)}
                       >
                         Remove
                       </button>

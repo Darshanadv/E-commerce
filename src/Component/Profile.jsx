@@ -3,34 +3,35 @@ import Header from "./Header";
 import useEcomStore from "../../store/useEcomStore";
 
 const Profile = () => {
-  const { data, fetchData } = useEcomStore();
+  const { data, fetchData, currentUserData, loadSession } = useEcomStore();
 
-  const [userDetail, setUserDetial] = useState();
+  const [userDetail, setUserDetail] = useState(null);
 
   useEffect(() => {
+    loadSession();
     fetchData();
   }, []);
 
   useEffect(() => {
+    if (currentUserData?.email) {
+      setUserDetail(currentUserData);
+      return;
+    }
+
     if (data.length > 0) {
       const storedEmail = localStorage.getItem("Email");
       if (storedEmail) {
         const matchUser = data.find((user) => user.email === storedEmail);
         if (matchUser) {
-          console.log(matchUser);
-          setUserDetial(matchUser);
+          setUserDetail(matchUser);
         }
       }
     }
-  }, [data]);
+  }, [data, currentUserData]);
 
   return (
     <>
       <Header />
-
-      {data.map((res) => (
-        <div key={res.id}></div>
-      ))}
 
       <main className="p-4 sm:p-5">
         <div className="container w-full lg:w-2/3 xl:w-2/3 mx-auto">

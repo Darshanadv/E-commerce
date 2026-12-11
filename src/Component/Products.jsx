@@ -1,32 +1,51 @@
 import React, { useEffect, useState } from "react";
 import useEcomStore from "../../store/useEcomStore";
 import Header from "./Header";
+import { useNavigate } from "react-router-dom";
 
 const Products = () => {
   const {
     fetchproductData,
     productData,
-    addToWatchlist,
-    watchlist,
+    addToCart,
     currentUserData,
-    loadWatchlist,
+    loadSession,
   } = useEcomStore();
 
-  const [productItem, setProductItem] = useState({});
+  const navigate = useNavigate();
+  const [productItem, setProductItem] = useState(null);
+  const [quantity, setQuantity] = useState(1);
+  const [added, setAdded] = useState(false);
   const clickedItem = localStorage.getItem("Clicked Item");
 
+  const userId =
+    currentUserData?.email || localStorage.getItem("Email") || null;
+
   useEffect(() => {
+    loadSession();
     fetchproductData();
-    loadWatchlist();
   }, []);
 
-  //order timing functionality start.. //
+  useEffect(() => {
+    if (productData.length === 0) return;
 
-  const [currentTime, setCurrentTime] = useState();
-  const [currentMonth, setCurrentMonth] = useState();
-  const [currentDate, setCurrentDate] = useState();
+    if (!clickedItem) {
+      navigate("/landing", { replace: true });
+      return;
+    }
 
-  function update() {
+    const matchProduct = productData.find(
+      (product) => String(product.id) === String(clickedItem)
+    );
+
+    if (matchProduct) {
+      setProductItem(matchProduct);
+    } else {
+      navigate("/landing", { replace: true });
+    }
+  }, [productData, clickedItem, navigate]);
+
+  const getOrderingTime = () => {
     const months = [
       "January",
       "February",
@@ -41,74 +60,34 @@ const Products = () => {
       "November",
       "December",
     ];
+    const now = new Date();
+    const hour = String(now.getHours()).padStart(2, "0");
+    const minute = String(now.getMinutes()).padStart(2, "0");
+    return `${months[now.getMonth()]} ${now.getDate()}, ${hour}:${minute}`;
+  };
 
-    const currentDay = new Date();
-    const currentMonthInNumber = currentDay.getMonth();
+  const handleAddToCart = () => {
+    if (!userId) {
+      navigate("/");
+      return;
+    }
+    if (!productItem) return;
 
-    const currentHour = String(currentDay.getHours()).padStart(2, "0"); // Ensures 2-digit format
-    const currentMinute = String(currentDay.getMinutes()).padStart(2, "0");
+    addToCart(productItem, userId, quantity, getOrderingTime());
+    setAdded(true);
+    setTimeout(() => setAdded(false), 800);
+  };
 
-    const currentTimefetched = `${currentHour}:${currentMinute}`;
-    const currentMonthfetched = months[currentMonthInNumber];
-    const currentDatefetched = currentDay.getDate();
-
-    setCurrentTime(currentTimefetched);
-    setCurrentMonth(currentMonthfetched);
-    setCurrentDate(currentDatefetched);
+  if (!productItem) {
+    return (
+      <>
+        <Header />
+        <main className="p-4 sm:p-5">
+          <p className="text-gray-600">Loading product...</p>
+        </main>
+      </>
+    );
   }
-
-  const displayTime =
-    currentMonth + " " + currentDate + "," + " " + currentTime;
-  const orderingtime = displayTime;
-
-  useEffect(() => {
-    update();
-  }, []);
-
-  setInterval(() => {
-    update();
-  }, 100);
-
-  //order timing functionality End.. //
-
-  useEffect(() => {
-    if (productData.length > 0) {
-      if (clickedItem) {
-        const matchProduct = productData.find((user) => user.id == clickedItem);
-        if (matchProduct) {
-          //verify data as an object
-          setProductItem(matchProduct); //setting the object's id
-        } else {
-          console.log("no match product");
-        }
-      }
-    }
-  }, [productData]);
-
-  const userId = localStorage.getItem("Email");
-
-  const toggleAddToCart = () => {
-    const btn = document.querySelector("#addToCart");
-    if (btn) {
-      btn.innerHTML = "Added";
-      btn.style.backgroundColor = "orange";
-    }
-  };
-
-  const addToCart = () => {
-    toggleAddToCart();
-    setTimeout(() => {
-      const btn = document.querySelector("#addToCart");
-      if (btn) {
-        btn.innerHTML = "Add to Cart";
-        btn.style.backgroundColor = "";
-      }
-    }, 800);
-    const userId = currentUserData?.id;
-    addToWatchlist(productItem, userId, orderingtime, quantity);
-  };
-
-  const [quantity, setQuantity] = useState(1);
 
   return (
     <>
@@ -120,7 +99,7 @@ const Products = () => {
               <div className="flex items-center justify-center min-h-48 sm:min-h-64 bg-white rounded-lg p-4">
                 <img
                   src={productItem.image}
-                  alt="product image"
+                  alt={productItem.title}
                   className="max-h-64 sm:max-h-80 w-auto object-contain"
                 />
               </div>
@@ -161,7 +140,7 @@ const Products = () => {
 
                 <div>
                   <h3 className="text-lg sm:text-xl font-semibold">
-                    {`Price: ${productItem.price * quantity}£`}
+                    {`Price: ${(productItem.price * quantity).toFixed(2)}£`}
                   </h3>
                 </div>
               </div>
@@ -177,23 +156,24 @@ const Products = () => {
                   type="number"
                   name="quantity"
                   id="quantity"
+                  min={1}
                   value={quantity}
                   className="w-24 sm:w-32 h-10 focus:border-purple-500 focus:outline-none rounded text-lg bg-white px-3 sm:px-5"
                   onChange={(e) => {
                     const value = Number(e.target.value);
-                    if (value < 1) {
-                      setQuantity(1);
-                    } else {
-                      setQuantity(value);
-                    }
+                    setQuantity(value < 1 ? 1 : value);
                   }}
                 />
               </div>
               <div className="flex justify-center">
                 <button
-                  className="btn-primary py-3 sm:py-4 text-base sm:text-lg flex justify-center w-full sm:w-48 rounded-xl mb-6 bg-green-400 hover:bg-green-500"
-                  id="addToCart"
-                  onClick={addToCart}
+                  type="button"
+                  className={`btn-primary py-3 sm:py-4 text-base sm:text-lg flex justify-center w-full sm:w-48 rounded-xl mb-6 ${
+                    added
+                      ? "bg-orange-500"
+                      : "bg-green-400 hover:bg-green-500"
+                  }`}
+                  onClick={handleAddToCart}
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -209,7 +189,7 @@ const Products = () => {
                       d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
                     />
                   </svg>
-                  Add to Cart
+                  {added ? "Added" : "Add to Cart"}
                 </button>
               </div>
 

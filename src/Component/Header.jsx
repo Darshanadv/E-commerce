@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import logo from "./../image/logo.png";
+import useEcomStore from "../../store/useEcomStore";
 
 const Header = () => {
   const navigate = useNavigate();
+  const logoutStore = useEcomStore((state) => state.logout);
 
   const [myAccount, setMyAccount] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -19,8 +21,7 @@ const Header = () => {
   };
 
   const logout = () => {
-    localStorage.removeItem("Email");
-    localStorage.removeItem("Password");
+    logoutStore();
     setMobileOpen(false);
     setMyAccount(false);
     navigate("/");

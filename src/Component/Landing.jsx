@@ -8,41 +8,46 @@ const Landing = () => {
     productData,
     fetchproductData,
     addToWatchlist,
-    loadWatchlist,
-    watchlist,
     removeFromWatchlist,
-    data,
-    fetchData,
+    addToCart,
+    loadSession,
+    watchlist,
+    currentUserData,
   } = useEcomStore();
   const navigate = useNavigate();
+  const [addedId, setAddedId] = useState(null);
 
-  const [clickedItemId, setclickedItemId] = useState("");
-  const [addToCart, setAddToCart] = useState("Add to Cart");
+  const userId =
+    currentUserData?.email || localStorage.getItem("Email") || null;
 
-  const userId = localStorage.getItem("Email");
-
-  const matchedUsers = watchlist.filter((item) => userId === item.userId);
-
-  const isInWatchlist = (id) => matchedUsers.some((item) => item.id === id);
+  const matchedWatchlist = watchlist.filter((item) => userId === item.userId);
+  const isInWatchlist = (id) => matchedWatchlist.some((item) => item.id === id);
 
   const toggleWatchlist = (res) => {
+    if (!userId) {
+      navigate("/");
+      return;
+    }
     if (isInWatchlist(res.id)) {
-      removeFromWatchlist(res.id);
+      removeFromWatchlist(res.id, userId);
     } else {
       addToWatchlist(res, userId);
     }
   };
 
-  useEffect(() => {
-    fetchData();
-  }, []);
+  const handleAddToCart = (res) => {
+    if (!userId) {
+      navigate("/");
+      return;
+    }
+    addToCart(res, userId, 1);
+    setAddedId(res.id);
+    setTimeout(() => setAddedId(null), 800);
+  };
 
   useEffect(() => {
+    loadSession();
     fetchproductData();
-  }, []);
-
-  useEffect(() => {
-    loadWatchlist();
   }, []);
 
   return (
@@ -55,27 +60,32 @@ const Landing = () => {
             key={res.id}
             className="border border-gray-200 rounded-md hover:border-purple-600 transition-colors bg-white min-w-0"
           >
-            <a
-              href="./../src/product.html"
-              className="block overflow-hidden"
-              onClick={(e) => {
-                e.preventDefault();
-                navigate("/products");
-                setclickedItemId(res.id);
+            <button
+              type="button"
+              className="block overflow-hidden w-full"
+              onClick={() => {
                 localStorage.setItem("Clicked Item", res.id);
+                navigate("/products");
               }}
             >
               <img
                 src={res.image}
-                alt=""
+                alt={res.title}
                 className="rounded-lg hover:scale-105 hover:rotate-1 transition-transform h-44 sm:h-52 w-auto max-w-full m-auto py-6 sm:py-8 object-contain"
               />
-            </a>
+            </button>
             <div className="p-4">
               <h3 className="text-base sm:text-lg min-h-16 sm:min-h-20 break-words">
-                <a href="./../src/product.html">
+                <button
+                  type="button"
+                  className="text-left"
+                  onClick={() => {
+                    localStorage.setItem("Clicked Item", res.id);
+                    navigate("/products");
+                  }}
+                >
                   {res.title || "no description"}
-                </a>
+                </button>
               </h3>
               <h5 className="font-bold">£{res.price}</h5>
             </div>
@@ -92,7 +102,7 @@ const Landing = () => {
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   className="h-6 w-6"
-                  fill="none"
+                  fill={isInWatchlist(res.id) ? "currentColor" : "none"}
                   viewBox="0 0 24 24"
                   stroke="currentColor"
                   strokeWidth={2}
@@ -106,16 +116,18 @@ const Landing = () => {
               </button>
               <button
                 type="button"
-                className="btn-primary bg-purple-600 hover:bg-purple-700 text-sm sm:text-base"
-                onClick={addToCart}
+                className={`btn-primary text-sm sm:text-base ${
+                  addedId === res.id
+                    ? "bg-orange-500"
+                    : "bg-purple-600 hover:bg-purple-700"
+                }`}
+                onClick={() => handleAddToCart(res)}
               >
-                Add to cart
+                {addedId === res.id ? "Added" : "Add to cart"}
               </button>
             </div>
           </div>
         ))}
-
-        {/* / Product Item */}
       </div>
     </div>
   );
